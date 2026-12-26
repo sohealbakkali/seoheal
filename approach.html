@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What I do · SEOheal</title>
+<meta name="description" content="Search, local and Maps, AI answers, technical SEO and social, planned step by step.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="SEOheal, home"><b>SEO</b><span>heal</span></a>
+  <nav class="links" aria-label="Pages"><a href="work.html">Work</a><a href="approach.html" aria-current="page">What I do</a><a href="content.html">Content</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="ov">Menu <i></i></button>
+</header>
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="top"><a class="brand" href="index.html"><b>SEO</b><span>heal</span></a><button class="x" type="button" id="menuX">Close</button></div>
+  <nav aria-label="Pages"><a href="index.html"><span>Home</span><sup>00</sup></a><a href="work.html"><span>Work</span><sup>01</sup></a><a href="approach.html" aria-current="page"><span>What I do</span><sup>02</sup></a><a href="content.html"><span>Content</span><sup>03</sup></a><a href="about.html"><span>About</span><sup>04</sup></a><a href="contact.html"><span>Contact</span><sup>05</sup></a></nav>
+  <div class="bot"><span>Bengaluru</span><a href="https://in.linkedin.com/in/md-soheal-bakkali">LinkedIn ↗</a></div>
+</div>
+<main>
+  <header class="phead w rvl now">
+    <div class="lab fd"><span>What I do</span><span></span></div>
+    <h1><span class="ln"><span>Everything that</span></span><span class="ln"><span>gets a business</span></span><span class="ln"><span><span class="mk">found.</span></span></span></h1>
+    
+  </header>
+  <section class="w rvl">
+    <div class="ai">
+      <div>
+        <div class="lab fd"><span>Where search is going</span></div>
+        <h2 class="h2"><span class="ln"><span>People don’t just</span></span><span class="ln"><span>Google anymore.</span></span><span class="ln"><span>They ask AI.</span></span></h2>
+      </div>
+      <div class="chat fd" id="chat" role="button" tabindex="0" aria-label="Example: a customer asks an AI assistant and a local business is recommended. Tap for another example.">
+        <div class="who hand">a customer, 11:42 pm</div>
+        <div class="bub q" id="cq"></div>
+        <div class="who hand r">the AI</div>
+        <div class="bub a" id="ca"><span class="dots"><i></i><i></i><i></i></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="w rvl">
+    <div class="lab fd"><span>What I work on</span></div>
+    <div class="words" id="words"></div>
+  </section>
+
+  <section class="w rvl">
+    <div class="lab fd"><span>How I work</span></div>
+    <h2 class="h2"><span class="ln"><span>Strategy first.</span></span><span class="ln"><span>Then step by step.</span></span></h2>
+    <ol class="steps" id="steps"></ol>
+    <a class="next rvl fd" href="content.html"><small>Next</small><b>Content <i>→</i></b></a>
+  </section>
+</main>
+
+  <footer class="foot w rvl">
+    <div class="row"><span>Bengaluru</span><a href="https://in.linkedin.com/in/md-soheal-bakkali">LinkedIn ↗</a></div>
+    <div class="mark" aria-hidden="true">SEO<span class="hl">heal</span></div>
+  </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="site.js"></script>
+</body>
+</html>
