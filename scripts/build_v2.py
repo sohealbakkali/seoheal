@@ -346,6 +346,18 @@ def bust(t, out):
     return re.sub(r'((?:href|src)="(?:\.\./)*/?)(site\.css|blog\.css|site\.js)"', rep, t)
 
 
+# Fonts served from seoheal.in itself (same Inter and Caveat files Google Fonts sends, latin and latin-ext),
+# so the page doesn't wait on two other servers before it can show text. Both fonts are free to self-host (OFL).
+GFONTS_RE = re.compile(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\s*<link rel="preconnect" href="https://fonts\.gstatic\.com" crossorigin>\s*<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet">')
+LOCAL_FONTS = ('<link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>'
+               '<link rel="preload" href="/assets/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>'
+               "<style>@font-face {font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/caveat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face {font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/caveat-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face {font-family:'Inter';font-style:normal;font-weight:300 800;font-display:swap;src:url(/assets/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face {font-family:'Inter';font-style:normal;font-weight:300 800;font-display:swap;src:url(/assets/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>")
+
+
+def local_fonts(t):
+    return GFONTS_RE.sub(lambda m: LOCAL_FONTS, t)
+
+
 # Reveals what is already on the first screen two frames after the first paint, before site.js has
 # downloaded. Same check as site.js (15% visible, bottom 6% ignored) and the same fade, just sooner.
 EARLY_REVEAL = ("<script>requestAnimationFrame(()=>requestAnimationFrame(()=>{const h=innerHeight*.94;"
@@ -380,7 +392,7 @@ def finish(out, live, all_posts, pretty):
             t = open(path, encoding="utf-8").read()
             o = t
             if f.endswith(".html"):
-                t = early_reveal(bust(apply_brand(t), out))
+                t = local_fonts(early_reveal(bust(apply_brand(t), out)))
             if hidden:
                 t = re.sub(r"<(p|li)>(.*?)</\1>", lambda m: drop_pointers(m, hidden), t, flags=re.S)
                 t = LINK_RE.sub(lambda m: m.group(6) if m.group(3) in hidden else m.group(0), t)
