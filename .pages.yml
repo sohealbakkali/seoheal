@@ -37,14 +37,16 @@ content:
         label: Primary keyword
         type: string
         required: true
-        description: "One per page. Check the SEO map first so two pages never share it."
+        description: "For your plan. One per page, and check the SEO map first so two pages never share it. Visitors don't see it; it only goes into the page's hidden schema."
       - name: secondary_keywords
         label: Secondary keywords
         type: string
         list: true
+        description: "For your plan only. They don't show on the page."
       - name: intent
         label: Search intent
         type: select
+        description: "For your plan only. It doesn't show on the page."
         options:
           values: [Informational, Commercial investigation, Navigational, Transactional]
       - name: published
@@ -116,13 +118,16 @@ content:
       - name: keyword
         label: Primary keyword
         type: string
+        description: "For your plan only. It doesn't show on the page."
       - name: secondary_keywords
         label: Secondary keywords
         type: string
         list: true
+        description: "For your plan only. They don't show on the page."
       - name: intent
         label: Search intent
         type: select
+        description: "For your plan only. It doesn't show on the page."
         options:
           values: [Informational, Commercial investigation, Navigational, Transactional]
       - name: extra_schema
