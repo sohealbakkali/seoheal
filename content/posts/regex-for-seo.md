@@ -2,18 +2,33 @@
 slug: regex-for-seo
 title: "Regex for SEO: tested patterns for Search Console, GA4 and Screaming Frog"
 seo_title: "Regex for SEO: Search Console Patterns · SEOheal"
-description: "Regex for SEO with copy-ready, tested patterns: questions, brand, long-tail, near me, Hinglish and folders in Search Console, plus GA4 and Screaming Frog."
+description: >-
+  Regex for SEO with copy-ready, tested patterns: questions, brand, long-tail,
+  near me, Hinglish and folders in Search Console, plus GA4 and Screaming Frog.
+  Test
 keyword: regex for SEO
-secondary_keywords: ["regex Search Console", "regex GA4", "Screaming Frog regex", "RE2 regex"]
+secondary_keywords:
+  - regex Search Console
+  - regex GA4
+  - Screaming Frog regex
+  - RE2 regex
 intent: Informational
 published: 2026-12-27
 updated: 2026-12-27
 draft: false
-extra_schema: ""
 cluster: technical
 hub: false
-answer: "Regex for SEO means using short text patterns to filter data, like all question searches or all blog URLs, in one go. Search Console uses RE2 regex, matches part of a query by default and ignores case. GA4 matches the whole value and is case sensitive, and Screaming Frog include and exclude rules must match the whole URL. RE2 has no lookaheads or backreferences, so use the Doesn't match regex option instead."
-related: [screaming-frog-audit, keyword-research-search-intent, google-search-console-guide]
+answer: >-
+  Regex for SEO means using short text patterns to filter data, like all
+  question searches or all blog URLs, in one go. Search Console uses RE2 regex,
+  matches part of a query by default and ignores case. GA4 matches the whole
+  value and is case sensitive, and Screaming Frog include and exclude rules must
+  match the whole URL. RE2 has no lookaheads or backreferences, so use the
+  Doesn't match regex option instead.
+related:
+  - screaming-frog-audit
+  - keyword-research-search-intent
+  - google-search-console-guide
 sources:
   - name: "Search Console Help: Performance report advanced filtering and comparison"
     url: https://support.google.com/webmasters/answer/17011165
@@ -27,16 +42,17 @@ sources:
     url: https://support.google.com/analytics/answer/1034324
   - name: "Screaming Frog: How to use the include feature"
     url: https://www.screamingfrog.co.uk/guides/include
-  - name: "RE2 syntax reference (Google, GitHub wiki)"
+  - name: RE2 syntax reference (Google, GitHub wiki)
     url: https://github.com/google/re2/wiki/Syntax
-  - name: "Search Engine Journal (Matt G. Southern): Google Search Console adds new regex filter options"
+  - name: >-
+      Search Engine Journal (Matt G. Southern): Google Search Console adds new
+      regex filter options
     url: https://www.searchenginejournal.com/google-search-console-adds-new-regex-filter-options/409177/
   - name: "Jean-Christophe Chouinard: Regex in Google Search Console"
     url: https://www.jcchouinard.com/regex-in-google-search-console/
   - name: "Rank Math: Regex in Google Search Console"
     url: https://rankmath.com/kb/regex-in-google-search-console/
 ---
-
 Paste `^(who|what|when|where|why|how|which|can|does|do|is|are|should)\b` into a Search Console Query filter and the report shows only searches that start with a question word. That's regex for SEO: you filter by a pattern instead of one exact word. Swap the pattern and you get only the Hinglish searches, only the long-tail ones, or only your blog pages.
 
 I tested every pattern below with AI help before it went up. A small script ran each one in two regex engines against searches it should catch and searches it should skip, because some popular regex guides get case sensitivity and Hindi text wrong.
