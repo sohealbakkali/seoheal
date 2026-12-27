@@ -228,6 +228,7 @@ def build_how(approach, content, pre, pages):
     <h2>This site</h2>
     <p>I'm not a coder. I came from sales. This site is HTML, CSS and a bit of JavaScript, written with Claude. I planned the pages and made the calls, Claude wrote the code with me. It's hosted free on Cloudflare Pages, and the code is public if you want to look.</p>
     <p class="gh"><a class="btn-l" href="{GITHUB}" rel="noopener">See the code on GitHub ↗</a></p>
+    <p class="more-l">This site scores 100 on mobile PageSpeed. <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fseoheal.in%2F&amp;form_factor=mobile" target="_blank" rel="noopener noreferrer">Check it</a>, then <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">check yours</a>.</p>
     <p class="more-l">The full build, mistakes included: {L("how-i-built-seoheal")}.</p>
   </section>
   <section class="w rvl blk">
