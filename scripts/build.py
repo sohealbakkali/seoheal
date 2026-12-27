@@ -75,8 +75,10 @@ def share_image(path, title, kicker):
     bold = ImageFont.truetype(FONT_DIR + "Inter-ExtraBold.otf", 40)
     light = ImageFont.truetype(FONT_DIR + "Inter-Regular.otf", 40)
     small = ImageFont.truetype(FONT_DIR + "Inter-Medium.otf", 26)
-    d.text((72, 64), "SEO", font=bold, fill=(241, 240, 236))
-    d.text((72 + d.textlength("SEO", font=bold), 64), "heal", font=light, fill=(189, 188, 182))
+    logo = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets-extra", "brand", "logo-one-line-dark-trimmed.png")).convert("RGBA")
+    lh_ = 30
+    logo = logo.resize((round(logo.width * lh_ / logo.height), lh_), Image.LANCZOS)
+    im.paste(logo, (72, 74), logo)
     d.text((W - 72 - d.textlength(kicker.upper(), font=small), 74), kicker.upper(), font=small, fill=(142, 141, 136))
     size = 76
     while True:

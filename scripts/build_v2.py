@@ -326,6 +326,21 @@ def drop_pointers(m, hidden):
     return f"<{tag}>{' '.join(keep)}</{tag}>"
 
 
+BRAND_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets-extra", "brand")
+LOGO_SVG = open(os.path.join(BRAND_DIR, "logo-inline.svg"), encoding="utf-8").read().strip()
+BRAND_RE = re.compile(r'(<a class="brand" href="[^"]*")( aria-label="SEOheal, home")?><b>SEO</b><span>heal</span></a>')
+ICON_RE = re.compile(r'<link rel="icon" href="((?:\.\./)*|/?)favicon\.svg" type="image/svg\+xml">')
+
+
+def apply_brand(t):
+    """Swap the text wordmark for the SEOheal logo, and the old favicon link for the full icon set."""
+    t = BRAND_RE.sub(lambda m: m.group(1) + ' aria-label="SEOheal, home">' + LOGO_SVG + "</a>", t)
+    return ICON_RE.sub(lambda m: (f'<link rel="icon" href="{m.group(1)}favicon.ico" sizes="32x32">'
+                                  f'<link rel="icon" href="{m.group(1)}favicon.svg" type="image/svg+xml">'
+                                  f'<link rel="icon" href="{m.group(1)}favicon-48.png" sizes="48x48" type="image/png">'
+                                  f'<link rel="apple-touch-icon" href="{m.group(1)}apple-touch-icon.png">'), t)
+
+
 def finish(out, live, all_posts, pretty):
     """Unlink posts that aren't published yet, and (for Cloudflare) drop .html from every URL."""
     hidden = all_posts - live
@@ -336,6 +351,8 @@ def finish(out, live, all_posts, pretty):
             path = os.path.join(root, f)
             t = open(path, encoding="utf-8").read()
             o = t
+            if f.endswith(".html"):
+                t = apply_brand(t)
             if hidden:
                 t = re.sub(r"<(p|li)>(.*?)</\1>", lambda m: drop_pointers(m, hidden), t, flags=re.S)
                 t = LINK_RE.sub(lambda m: m.group(6) if m.group(3) in hidden else m.group(0), t)
@@ -398,7 +415,9 @@ def main():
     css += "\n.foot .row .fl{display:flex;flex-wrap:wrap;gap:8px 18px}\n.cases-txt[hidden]{display:none}\n" + V2_CSS
     open(f"{out}/site.css", "w").write(css)
     shutil.copy(os.path.join(os.path.dirname(__file__), "blog.css"), f"{out}/blog.css")
-    open(f"{out}/favicon.svg", "w").write(b.FAVICON)
+    # favicon set from the final SEOheal logo (assets-extra/brand)
+    for f in ("favicon.svg", "favicon.ico", "favicon-48.png", "apple-touch-icon.png"):
+        shutil.copy(os.path.join(BRAND_DIR, f), f"{out}/{f}")
     R = lambda n: open(f"{src}/{n}", encoding="utf-8").read()
     open(f"{out}/index.html", "w").write(build_index(R("index.html"), pre, pages))
     open(f"{out}/work.html", "w").write(build_work(R("work.html"), pre, pages))

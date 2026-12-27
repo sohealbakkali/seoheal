@@ -29,6 +29,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .brand{font-weight:600;letter-spacing:-.03em;text-decoration:none}
 .brand b{font-weight:800}
 .brand span{font-weight:400;color:var(--soft)}
+.brand{display:inline-flex;align-items:center;color:#f1f0ec;--e:#bdbcb6}
+.brand .logo{display:block;height:17px;width:auto}
+.ov .top .brand{color:#0b0b0b;--e:#6d6c67}
 
 /* nav: solid bar, no blur, so scrolling stays light */
 .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px var(--pad);padding-top:max(12px,env(safe-area-inset-top));background:#0b0b0b;border-bottom:1px solid transparent;transition:border-color .3s}

@@ -43,3 +43,7 @@ The charts in `site-src/assets` are Google Search Console screenshots from clien
 The code is here to show how the site works. The words, charts and video are mine, so please don't copy them.
 
 [LinkedIn](https://in.linkedin.com/in/md-soheal-bakkali)
+
+## Logo and favicon
+
+The SEOheal logo files used by the build are in `assets-extra/brand`. The build puts the one-line logo in the header and menu, adds the favicon set (`favicon.svg`, `favicon.ico`, `favicon-48.png`, `apple-touch-icon.png`) to every page, and draws the logo on each share image. The full logo package lives outside the repo.
