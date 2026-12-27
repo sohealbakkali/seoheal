@@ -18,6 +18,7 @@ BLOG_SEO = {}                          # filled from content/main/blog.md by bui
 EXCLUDE = set()                        # slugs to leave out of the build
 AUTHOR = "Md Soheal Bakkali"
 LINKEDIN = "https://in.linkedin.com/in/md-soheal-bakkali"
+INSTAGRAM = "https://www.instagram.com/seoheal/"
 GITHUB = "https://github.com/sohealbakkali/seoheal"
 FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts") + "/"   # fonts ship with the repo so the host can build
 
@@ -167,7 +168,7 @@ PERSON = {"@type": "Person", "@id": BASE + "/about.html#soheal", "name": AUTHOR,
           "alternateName": "Soheal Bakkali", "url": BASE + "/about.html",
           "jobTitle": "SEO", "worksFor": {"@type": "Organization", "name": "Tensys Innovation"},
           "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"},
-          "knowsLanguage": ["en", "hi", "mr", "gu"], "sameAs": [LINKEDIN, "https://github.com/sohealbakkali"]}
+          "knowsLanguage": ["en", "hi", "mr", "gu"], "sameAs": [LINKEDIN, "https://github.com/sohealbakkali", INSTAGRAM]}
 
 
 # ---------------------------------------------------------------- blog pages

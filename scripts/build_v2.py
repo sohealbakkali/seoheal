@@ -7,7 +7,7 @@ import sys, os, re, shutil, json, hashlib
 from datetime import datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import build as b
-from build import esc, ld, BASE, DATE, LINKEDIN, GITHUB, PERSON, CL, ORDER, CLUSTERS
+from build import esc, ld, BASE, DATE, LINKEDIN, INSTAGRAM, GITHUB, PERSON, CL, ORDER, CLUSTERS
 
 EMAIL = "sohealbakkali21@gmail.com"
 b.NAV = [("index.html", "Home"), ("work.html", "Work"), ("how-i-work.html", "How I work"),
@@ -16,7 +16,7 @@ b.NAV = [("index.html", "Home"), ("work.html", "Work"), ("how-i-work.html", "How
 
 def foot_html(prefix):
     return f'''  <footer class="foot w rvl">
-    <div class="row"><span>Bengaluru</span><span class="fl"><a href="{prefix}blog/index.html">Blog</a><a href="{prefix}how-i-work.html">How I work</a><a href="{GITHUB}">GitHub ↗</a><a href="{LINKEDIN}">LinkedIn ↗</a><a href="mailto:{EMAIL}">Email</a></span></div>
+    <div class="row"><span>Bengaluru</span><span class="fl"><a href="{prefix}blog/index.html">Blog</a><a href="{prefix}how-i-work.html">How I work</a><a href="{GITHUB}">GitHub ↗</a><a href="{LINKEDIN}">LinkedIn ↗</a><a href="{INSTAGRAM}" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="mailto:{EMAIL}">Email</a></span></div>
     <div class="mark" aria-hidden="true">SEO<span class="hl">heal</span></div>
   </footer>'''
 
