@@ -5,7 +5,6 @@ seo_title: "Regex for SEO: Search Console Patterns · SEOheal"
 description: >-
   Regex for SEO with copy-ready, tested patterns: questions, brand, long-tail,
   near me, Hinglish and folders in Search Console, plus GA4 and Screaming Frog.
-  Test
 keyword: regex for SEO
 secondary_keywords:
   - regex Search Console
