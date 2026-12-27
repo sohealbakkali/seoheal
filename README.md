@@ -1,31 +1,42 @@
 # SEOheal
 
-My SEO portfolio. Live at **[seoheal.netlify.app](https://seoheal.netlify.app)**.
+Source for [seoheal.in](https://seoheal.in), the portfolio and SEO blog of Soheal Bakkali, Bengaluru.
 
-I'm Soheal, an SEO from Bengaluru. I get businesses found on Google, Maps and AI answers. This repo is the site itself.
+I'm not a coder. I came from sales. I planned the pages, wrote the posts and made the calls, and Claude wrote the code with me. It's a plain HTML site: small Python scripts build it from text files, and Cloudflare Pages hosts it on the free plan. No database, no plugins.
 
-## How it's built
+## Where things live
 
-- **No framework.** Plain HTML, one CSS file, one small JS file. Fast on phones, easy for Google to read.
-- **Built with AI.** I'm not a coder. I planned every page, wrote the copy and made the calls. Claude wrote the code with me.
-- **Hosted on Netlify,** free plan.
-- **Proof is real.** The charts in `/assets` are unedited Google Search Console screenshots. Client names are hidden.
-
-## What's inside
-
-| File | What it is |
+| Folder | What it holds |
 | --- | --- |
-| `index.html` | Home: the statement and three results |
-| `work.html` | Results with the Search Console charts |
-| `approach.html` | How I work: search, Maps, AI answers, technical, social |
-| `content.html` | Social content and the reel |
-| `about.html` | Real talk on SEO |
-| `contact.html` | LinkedIn |
-| `site.css`, `site.js` | Shared styles and the small tap effects |
+| `content/posts/` | One file per blog post: title tag, meta description, primary and secondary keywords, intent, dates, short answer, sources and the article |
+| `content/main/` | SEO settings for Home, Work, How I work, About and the Blog home |
+| `site-src/` | The design and page layouts (HTML, CSS, JS, images) |
+| `scripts/` | The build. `build_v2.py` makes the site, `seo_map.py` makes the SEO map |
+| `docs/seo-map.csv` | Every page with its keyword, intent, title, description, schema and internal links |
+| `fonts/` | Inter, used to draw the share images (SIL Open Font License) |
 
-## Coming next
+## What the build adds by itself
 
-A blog with SEO posts in my "Soheal says" style, one keyword per post.
+- Title, meta description, canonical, Open Graph and a share image for every page
+- Schema: BlogPosting, BreadcrumbList and Person on posts, Blog and ItemList on the blog home, CollectionPage on Work, ProfilePage on About, WebSite on Home
+- `sitemap.xml` with each post's own last-updated date, `robots.txt`, an RSS feed and an IndexNow key
+- Clean URLs (no `.html`), and redirects for old addresses
+
+If something in a file is broken, such as bad JSON in the extra schema field, the build stops instead of publishing a broken page.
+
+## Build it yourself
+
+```
+pip install -r requirements.txt
+python3 scripts/build_v2.py site-src content/posts dist assets-extra/c1-ai.webp --pretty
+python3 scripts/seo_map.py content dist docs/seo-map.csv
+```
+
+The finished site is in `dist/`.
+
+## The numbers
+
+The charts in `site-src/assets` are Google Search Console screenshots from client sites I worked on, with client names left out.
 
 ## Use
 

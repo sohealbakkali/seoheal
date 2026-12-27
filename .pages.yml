@@ -1,0 +1,131 @@
+# Pages CMS editor for SEOheal (https://pagescms.org)
+# Every save is a commit to GitHub. The site is rebuilt from this repo and published on Cloudflare Pages.
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: content/posts
+    filename: "{fields.slug}.md"
+    view:
+      fields: [title, keyword, intent, updated]
+      primary: title
+      sort: [title, updated]
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: slug
+        label: URL slug
+        type: string
+        required: true
+        description: "Lowercase words with hyphens. Becomes seoheal.in/blog/your-slug. Don't change it on a live post, or the old link breaks."
+      - name: title
+        label: H1 heading
+        type: string
+        required: true
+      - name: seo_title
+        label: Title tag (what Google shows)
+        type: string
+        required: true
+        description: "Keep it under about 60 characters. End with · SEOheal."
+      - name: description
+        label: Meta description
+        type: text
+        required: true
+        description: "70 to 160 characters. Say who it helps and what they get."
+      - name: keyword
+        label: Primary keyword
+        type: string
+        required: true
+        description: "One per page. Check the SEO map first so two pages never share it."
+      - name: secondary_keywords
+        label: Secondary keywords
+        type: string
+        list: true
+      - name: intent
+        label: Search intent
+        type: select
+        options:
+          values: [Informational, Commercial investigation, Navigational, Transactional]
+      - name: published
+        label: First published
+        type: date
+      - name: updated
+        label: Last updated
+        type: date
+        description: "Change this only when you really change the content. It updates the date on the page, in the schema and in the sitemap."
+      - name: draft
+        label: Draft (hide from the live site)
+        type: boolean
+      - name: cluster
+        label: Topic cluster
+        type: select
+        options:
+          values: [ai-search, healthcare, local, technical, measure, ai-workflow]
+      - name: hub
+        label: Hub page for its cluster
+        type: boolean
+      - name: answer
+        label: Short answer box (top of the page)
+        type: text
+        description: "2 to 4 plain sentences that answer the main question. AI answers and featured snippets often lift this part."
+      - name: related
+        label: Read next (slugs)
+        type: string
+        list: true
+      - name: sources
+        label: Sources
+        type: object
+        list: true
+        fields:
+          - name: name
+            type: string
+          - name: url
+            type: string
+      - name: extra_schema
+        label: Extra schema (advanced, JSON)
+        type: code
+        description: "Leave empty. Only for extra JSON-LD that matches what is visible on this page. Article, breadcrumb and author schema are added for you. A typo stops the build and the live site stays as it was."
+      - name: body
+        label: Page content
+        type: rich-text
+        description: "Use ## for sections. Keep the '## People also ask' section with ### questions at the end."
+  - name: main
+    label: Main pages (SEO settings)
+    type: collection
+    path: content/main
+    view:
+      fields: [page, keyword, intent]
+      primary: page
+    fields:
+      - name: page
+        label: Page
+        type: string
+        description: "Fixed. These five files control Home, Work, How I work, About and the Blog home."
+      - name: url
+        type: string
+        hidden: true
+      - name: seo_title
+        label: Title tag
+        type: string
+        required: true
+      - name: description
+        label: Meta description
+        type: text
+        required: true
+      - name: keyword
+        label: Primary keyword
+        type: string
+      - name: secondary_keywords
+        label: Secondary keywords
+        type: string
+        list: true
+      - name: intent
+        label: Search intent
+        type: select
+        options:
+          values: [Informational, Commercial investigation, Navigational, Transactional]
+      - name: extra_schema
+        label: Extra schema (advanced, JSON)
+        type: code
+        description: "Leave empty unless you know you need it."
