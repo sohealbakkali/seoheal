@@ -346,6 +346,20 @@ def bust(t, out):
     return re.sub(r'((?:href|src)="(?:\.\./)*/?)(site\.css|blog\.css|site\.js)"', rep, t)
 
 
+# Reveals what is already on the first screen two frames after the first paint, before site.js has
+# downloaded. Same check as site.js (15% visible, bottom 6% ignored) and the same fade, just sooner.
+EARLY_REVEAL = ("<script>requestAnimationFrame(()=>requestAnimationFrame(()=>{const h=innerHeight*.94;"
+                "for(const e of document.querySelectorAll('.rvl,.now')){const r=e.getBoundingClientRect();"
+                "if(r.height&&(Math.min(r.bottom,h)-Math.max(r.top,0))/r.height>=.15)e.classList.add('in')}}))</script>")
+
+
+def early_reveal(t):
+    """Put EARLY_REVEAL just before the site.js tag, once per page."""
+    if EARLY_REVEAL in t:
+        return t
+    return re.sub(r'(<script src="(?:\.\./)*/?site\.js)', EARLY_REVEAL.replace("\\", "\\\\") + r"\1", t, count=1)
+
+
 def apply_brand(t):
     """Swap the text wordmark for the SEOheal logo, and the old favicon link for the full icon set."""
     t = BRAND_RE.sub(lambda m: m.group(1) + ' aria-label="SEOheal, home">' + LOGO_SVG + "</a>", t)
@@ -366,7 +380,7 @@ def finish(out, live, all_posts, pretty):
             t = open(path, encoding="utf-8").read()
             o = t
             if f.endswith(".html"):
-                t = bust(apply_brand(t), out)
+                t = early_reveal(bust(apply_brand(t), out))
             if hidden:
                 t = re.sub(r"<(p|li)>(.*?)</\1>", lambda m: drop_pointers(m, hidden), t, flags=re.S)
                 t = LINK_RE.sub(lambda m: m.group(6) if m.group(3) in hidden else m.group(0), t)
