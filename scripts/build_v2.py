@@ -332,6 +332,19 @@ BRAND_RE = re.compile(r'(<a class="brand" href="[^"]*")( aria-label="SEOheal, ho
 ICON_RE = re.compile(r'<link rel="icon" href="((?:\.\./)*|/?)favicon\.svg" type="image/svg\+xml">')
 
 
+ASSET_VER = {}
+
+
+def bust(t, out):
+    """Add ?v=<content hash> to site.css, blog.css and site.js, so browsers fetch the new file after a change instead of a cached copy."""
+    def rep(m):
+        name = m.group(2)
+        if name not in ASSET_VER:
+            ASSET_VER[name] = hashlib.sha256(open(os.path.join(out, name), "rb").read()).hexdigest()[:10]
+        return f'{m.group(1)}{name}?v={ASSET_VER[name]}"'
+    return re.sub(r'((?:href|src)="(?:\.\./)*/?)(site\.css|blog\.css|site\.js)"', rep, t)
+
+
 def apply_brand(t):
     """Swap the text wordmark for the SEOheal logo, and the old favicon link for the full icon set."""
     t = BRAND_RE.sub(lambda m: m.group(1) + ' aria-label="SEOheal, home">' + LOGO_SVG + "</a>", t)
@@ -352,7 +365,7 @@ def finish(out, live, all_posts, pretty):
             t = open(path, encoding="utf-8").read()
             o = t
             if f.endswith(".html"):
-                t = apply_brand(t)
+                t = bust(apply_brand(t), out)
             if hidden:
                 t = re.sub(r"<(p|li)>(.*?)</\1>", lambda m: drop_pointers(m, hidden), t, flags=re.S)
                 t = LINK_RE.sub(lambda m: m.group(6) if m.group(3) in hidden else m.group(0), t)
