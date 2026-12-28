@@ -1,0 +1,19 @@
+certificates:
+  - name: SEO Toolkit Crash Course
+    issuer: Semrush
+    issued: "2026-09"
+    expires: "2027-09-24"
+    link: https://static.semrush.com/academy/certificates/fe3bafc4d9/md-soheal-bakkali_25.pdf
+    image: semrush-seo-toolkit.webp
+  - name: Gen AI Engineering Mastermind
+    issuer: Outskill
+    issued: "2026-07"
+    image: outskill-gen-ai-engineering.webp
+  - name: Advanced Prompt Engineering with ChatGPT
+    issuer: upGrad
+    issued: "2025-08-22"
+    image: upgrad-prompt-engineering.webp
+  - name: Generative AI Mastermind
+    issuer: Outskill
+    issued: "2025-08"
+    image: outskill-generative-ai.webp

@@ -42,6 +42,68 @@ def seo(page, field, default):
     return v.strip() if isinstance(v, str) and v.strip() else default
 
 
+CERTS = []  # shown on About, from content/certificates.yml (edited in the editor)
+
+
+def load_certs(path, out):
+    """Read the certificates, leave out expired ones, copy their pictures."""
+    CERTS.clear()
+    if not os.path.exists(path):
+        return
+    today = datetime.now().strftime("%Y-%m-%d")
+    pics = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets-extra", "certificates")
+    for c in (b.yaml.safe_load(open(path, encoding="utf-8")) or {}).get("certificates") or []:
+        c = {k: str(v).strip() for k, v in c.items() if v}
+        if not (c.get("name") and c.get("issuer") and re.match(r"\d{4}-\d{2}(-\d{2})?$", c.get("issued", ""))):
+            raise SystemExit(f"certificates.yml: each one needs a name, an issuer and an issued date like 2026-09: {c}")
+        if c.get("expires") and c["expires"] < today[:len(c["expires"])]:
+            print("certificate expired, not shown:", c["name"])
+            continue
+        if c.get("image"):
+            from PIL import Image
+            os.makedirs(f"{out}/assets/certificates", exist_ok=True)
+            shutil.copy(os.path.join(pics, c["image"]), f"{out}/assets/certificates/{c['image']}")
+            c["size"] = Image.open(os.path.join(pics, c["image"])).size
+        CERTS.append(c)
+
+
+def month(d):
+    return datetime.strptime(d[:7], "%Y-%m").strftime("%b %Y")
+
+
+def certs_html():
+    if not CERTS:
+        return ""
+    rows = ""
+    for c in CERTS:
+        when = month(c["issued"]) + (f", valid till {month(c['expires'])}" if c.get("expires") else "")
+        inner = ""
+        if c.get("image"):
+            w, h = c["size"]
+            inner += f'<img src="assets/certificates/{c["image"]}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{esc(c["name"])} certificate from {esc(c["issuer"])}, issued to Soheal Bakkali">'
+        if c.get("link"):
+            inner += f'<p><a href="{esc(c["link"])}" target="_blank" rel="noopener noreferrer">Check it on {esc(c["issuer"])} ↗</a></p>'
+        rows += f'<details class="crt fd"><summary><b>{esc(c["name"])}</b><span>{esc(c["issuer"])} · {when}</span><i aria-hidden="true"></i></summary><div class="crt-in">{inner}</div></details>'
+    return f'''  <section class="w rvl" id="certificates">
+    <div class="lab fd"><h2>Certificates</h2></div>
+    <div class="crts">{rows}</div>
+  </section>
+'''
+
+
+def certs_schema():
+    out = []
+    for c in CERTS:
+        o = {"@type": "EducationalOccupationalCredential", "name": c["name"], "credentialCategory": "certificate",
+             "recognizedBy": {"@type": "Organization", "name": c["issuer"]}, "dateCreated": c["issued"]}
+        if c.get("expires"):
+            o["expires"] = c["expires"]
+        if c.get("link"):
+            o["url"] = c["link"]
+        out.append(o)
+    return {"hasCredential": out} if out else {}
+
+
 def xtra(page):
     return MAIN.get(page, {}).get("_extra", [])
 
@@ -96,6 +158,25 @@ V2_CSS = """
 .aiblk a.more-l{padding:8px 0}
 .contact-blk p a{display:inline-block;padding:6px 0}
 .ov .bot a{display:inline-block;padding:12px 0;margin:-12px 0}
+
+/* certificates on About: tap a row to see it */
+.lab h2{font:inherit;letter-spacing:inherit;margin:0}
+#certificates{scroll-margin-top:80px}
+.crts{margin-top:40px;border-bottom:1px solid var(--ln);max-width:980px}
+.crt{border-top:1px solid var(--ln)}
+.crt summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:4px 14px;align-items:center;padding:20px 0;-webkit-tap-highlight-color:transparent}
+.crt summary::-webkit-details-marker{display:none}
+.crt summary b{font-size:clamp(17px,2vw,21px);font-weight:500;letter-spacing:-.02em;line-height:1.3}
+.crt summary span{grid-column:1;color:var(--mut);font-size:15px}
+.crt summary i{grid-column:2;grid-row:1/3;position:relative;width:16px;height:16px}
+.crt summary i::before,.crt summary i::after{content:"";position:absolute;left:0;top:7px;width:16px;height:1.5px;background:var(--mut);transition:transform .4s}
+.crt summary i::after{transform:rotate(90deg)}
+.crt[open] summary i::after{transform:rotate(0)}
+.crt[open] .crt-in{animation:dn .45s var(--out)}
+.crt-in{padding:4px 0 26px}
+.crt-in img{display:block;width:100%;max-width:560px;height:auto;border-radius:8px;filter:grayscale(1)}
+.crt-in p{margin:14px 0 0}
+.crt-in a{display:inline-block;padding:10px 0;margin:-10px 0;color:var(--ink)}
 """
 
 
@@ -283,6 +364,10 @@ def build_about(src, contact_src, pre):
     <a class="next rvl fd" href="work.html"><small>Next</small><b>Work <i>→</i></b></a>'''
     body2 = body.replace('<a class="next rvl fd" href="contact.html"><small>Next</small><b>Contact <i>→</i></b></a>', contact, 1)
     assert body2 != body
+    if CERTS:
+        paa = '  <section class="w rvl">\n    <div class="lab fd"><span>People also ask</span></div>'
+        assert paa in body2
+        body2 = body2.replace(paa, certs_html() + paa, 1)
     canon = BASE + "/about.html"
     graph = {"@context": "https://schema.org", "@graph": [
         {"@type": "ProfilePage", "@id": canon, "url": canon, "name": "About Soheal Bakkali", "inLanguage": "en-IN",
@@ -290,7 +375,7 @@ def build_about(src, contact_src, pre):
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
             {"@type": "ListItem", "position": 2, "name": "About", "item": canon}]},
-        dict(PERSON, email="mailto:" + EMAIL)] + xtra("about")}
+        dict(PERSON, email="mailto:" + EMAIL, **certs_schema())] + xtra("about")}
     h = head("", seo("about", "seo_title", "About Soheal Bakkali, SEO in Bengaluru · SEOheal"),
              seo("about", "description", "Who I am, how I moved from sales into SEO, answers to the questions people ask, and how to reach me on LinkedIn or email."),
              canon, BASE + "/assets/og/about.jpg", '<link rel="stylesheet" href="blog.css">\n' + ld(graph))
@@ -434,6 +519,7 @@ def main():
     for f in os.listdir(f"{src}/assets"):
         shutil.copy(f"{src}/assets/{f}", f"{out}/assets/{f}")
     shutil.copy(ai_chart, f"{out}/assets/c1-ai.webp")
+    load_certs(os.path.join(os.path.dirname(os.path.abspath(pdir)), "certificates.yml"), out)
     pages = {k: v for k, v in b.load_pages(pdir).items() if k not in b.EXCLUDE}
     if opts.get("launch"):
         keep = [l.strip() for l in open(opts["launch"], encoding="utf-8") if l.strip() and not l.startswith("#")]

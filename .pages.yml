@@ -134,3 +134,38 @@ content:
         label: Extra schema (advanced, JSON)
         type: code
         description: "Leave empty unless you know you need it."
+  - name: certificates
+    label: Certificates (About page)
+    type: file
+    path: content/certificates.yml
+    fields:
+      - name: certificates
+        label: Certificates
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Certificate name
+            type: string
+            required: true
+          - name: issuer
+            label: Who gave it
+            type: string
+            required: true
+          - name: issued
+            label: Issued
+            type: string
+            required: true
+            description: "Year and month, like 2026-09."
+          - name: expires
+            label: Expires
+            type: string
+            description: "Leave empty if it never expires. After this date it drops off the page at the next save."
+          - name: link
+            label: Proof link
+            type: string
+            description: "Only a link that opens your own certificate. Leave empty if there isn't one."
+          - name: image
+            label: Picture file name
+            type: string
+            description: "A file in assets-extra/certificates. Leave empty if there isn't one."
