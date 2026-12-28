@@ -13,7 +13,7 @@ extra_schema: ""
 cluster: healthcare
 hub: false
 answer: "SEO for doctors in India starts with the searches about you: your name, your speciality and your area. Get your Google Business Profile right under Google's rules for practitioners, keep one factual profile page with your qualifications, registration, where you consult and how to book, and keep every listing consistent. The NMC's guidelines of 6 October 2026 restrict self-promotion, soliciting patients, review requests and paid ranking, so keep everything factual and have a compliance person check before you promote anything."
-related: [healthcare-seo-india, google-business-profile-guide, eeat-for-healthcare-websites]
+related: [healthcare-seo-india, google-business-profile-guide, eeat-for-healthcare-websites, clinic-marketing-job-post]
 sources:
   - name: "Google Business Profile Help: Guidelines for representing your business on Google"
     url: https://support.google.com/business/answer/3038177

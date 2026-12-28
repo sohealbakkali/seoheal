@@ -13,7 +13,7 @@ extra_schema: ""
 cluster: technical
 hub: false
 answer: "Keyword research is finding the exact words people type, and search intent is the reason they type them. Check intent by looking at what already ranks, then check a second thing most guides skip: whether that reason can ever turn into a call, a booking or a sale for you. Pick keywords where both answers are yes."
-related: [semantic-seo-topic-clusters, symptom-blogs-traffic-vs-patients, regex-for-seo]
+related: [semantic-seo-topic-clusters, symptom-blogs-traffic-vs-patients, regex-for-seo, aeo-vs-geo-vs-seo]
 sources:
   - name: "Google: Search Quality Rater Guidelines (December 2026)"
     url: https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf

@@ -57,8 +57,8 @@ Six hubs, 18 spokes, 24 pages. Here's where everything went:
 
 | Cluster | Hub page | Spokes | What got merged |
 |---|---|---|---|
-| AI search | How to show up in AI answers | 1 (AEO vs GEO) | Answer-first writing and llms.txt became sections of the hub. "Is SEO dead" joined AEO vs GEO. |
-| Healthcare | Healthcare SEO in India | 4 (doctors, symptom blogs, E-E-A-T, clinic job post) | Hospital checklist and clinic schema joined the hub. The content review checklist joined E-E-A-T. |
+| AI search | How to show up in AI answers | 1 ([AEO vs GEO](aeo-vs-geo-vs-seo.html)) | Answer-first writing and llms.txt became sections of the hub. "Is SEO dead" joined AEO vs GEO. |
+| Healthcare | Healthcare SEO in India | 4 (doctors, symptom blogs, E-E-A-T, [clinic job post](clinic-marketing-job-post.html)) | Hospital checklist and clinic schema joined the hub. The content review checklist joined E-E-A-T. |
 | Local | Google Business Profile guide | 1 (location pages) | Maps problems and review replies joined the hub. PG local SEO joined location pages. |
 | Technical | Technical SEO for beginners | 8 (Screaming Frog, regex, keyword research, this page, link building, tools, traffic drops, other engines) | Canonical vs noindex and Core Web Vitals joined the hub. Fix lists for developers joined the Screaming Frog page. |
 | Measure | SEO reporting tied to leads | 2 (Search Console guide, content refresh) | Looker Studio joined the hub. Weekly checks and the AI Overviews report joined one Search Console guide. |

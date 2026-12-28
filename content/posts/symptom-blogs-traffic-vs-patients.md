@@ -13,7 +13,7 @@ extra_schema: ""
 cluster: healthcare
 hub: false
 answer: "Symptom keywords bring a lot of traffic in healthcare SEO, but not always patients. Searches about which medicine to take or what to do at home usually come from people who want to manage on their own, and many get answered on Google itself. A symptom page has a better chance of leading to a visit when it targets 'is this serious' or 'which doctor' searches. It should show who reviewed it, have a clear 'when to see a doctor' section, link to the right service page and make contacting the clinic easy."
-related: [healthcare-seo-india, keyword-research-search-intent, seo-reporting-leads]
+related: [healthcare-seo-india, keyword-research-search-intent, seo-reporting-leads, clinic-marketing-job-post]
 sources:
   - name: "Google: Creating helpful, reliable, people-first content"
     url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content

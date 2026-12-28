@@ -473,7 +473,7 @@ def prerender(src_js):
     res = "".join(f'<button type="button" class="rr fd" data-i="{i}" style="transition-delay:{i*.06:g}s"><span class="i">0{i+1}</span><span><span class="nm">{esc(c["nm"])}</span><span class="tg">{esc(c["tg"])}</span></span><span class="mt">{esc(c["big"])}<small>{esc(c["mtl"])}</small></span></button>' for i, c in enumerate(C))
     # full case text, shown in the panel on tap; kept in the HTML for crawlers
     cases_txt = "".join(
-        f'<article><h3>{esc(c["nm"])}: {esc(c["h"])}</h3><p>{esc(c["how"])}</p><ul>' +
+        f'<article><h2>{esc(c["nm"])}: {esc(c["h"])}</h2><p>{esc(c["how"])}</p><ul>' +
         "".join(f"<li>{esc(b)} {esc(s)}</li>" for b, s in c["mets"]) + "</ul></article>" for c in C)
     words_ = "".join(f'<button type="button" class="wd" aria-expanded="false"><span class="n">0{i+1}</span><span class="t">{esc(t)}</span><span class="p">+</span><span class="d"><p>{esc(d)}</p></span></button>' for i, (t, d) in enumerate(W))
     steps = "".join(f'<li class="fd" style="transition-delay:{i*.06:g}s"><button type="button" aria-expanded="false"><span class="n">0{i+1}</span><h3>{esc(h)}</h3><span class="wh">{esc(w)}</span><i aria-hidden="true">+</i></button><p>{esc(p)}</p></li>' for i, (h, p, w) in enumerate(S))

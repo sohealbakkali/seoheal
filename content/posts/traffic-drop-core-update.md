@@ -13,7 +13,7 @@ extra_schema: ""
 cluster: technical
 hub: false
 answer: "Traffic usually drops for one of six reasons: broken tracking, normal seasonal demand, a technical or indexing problem, a manual action, a core update, or AI features taking clicks while your rankings stay the same. Check them in that order, cheapest first, using Search Console and your analytics. Only after ruling out the first four should you treat it as a core update."
-related: [content-refresh, google-search-console-guide, seo-reporting-leads]
+related: [content-refresh, google-search-console-guide, seo-reporting-leads, aeo-vs-geo-vs-seo]
 sources:
   - name: "Google: Google Search's core updates and your website"
     url: https://developers.google.com/search/updates/core-updates
