@@ -1,14 +1,19 @@
 <main class="post w">
   <header class="bh">
     <h1>Does your reply give the patient away?</h1>
-    <p class="lede">Paste the reply you're about to post on Google. Even a nice "thank you for visiting" tells everyone who your patient was.</p>
+    <p class="lede">Even a nice "thank you for visiting" tells everyone who your patient was. Check your Google review reply here before you post it.</p>
+    <ol class="rc-steps">
+      <li><b>Paste</b> your reply</li>
+      <li><b>See</b> the risky words marked</li>
+      <li><b>Copy</b> a safe reply in English, <span lang="hi">हिन्दी</span> or Hinglish</li>
+    </ol>
   </header>
   <section class="rc" aria-label="Reply check">
     <div class="rc-in">
-      <div><p class="rc-l">Try one</p><div class="rc-b"><button type="button" class="btn" data-eg="nice">A nice thank you</button><button type="button" class="btn" data-eg="angry">An angry reply</button><button type="button" class="btn" data-eg="hing">Hinglish</button></div></div>
-      <div><label for="rcText">Your reply</label><textarea id="rcText" placeholder="Thank you for..."></textarea></div>
+      <div><label for="rcText">Your reply, in English, Hindi or Hinglish</label><textarea id="rcText" placeholder="Thank you for..."></textarea></div>
       <p class="rc-note" id="rcTag">This is a made-up example. Delete it and paste yours.</p>
-      <div class="rc-b"><button type="button" class="btn go" id="rcGo">Check it</button></div>
+      <div class="rc-b"><button type="button" class="btn go" id="rcGo">Check my reply</button></div>
+      <div><p class="rc-l">No reply yet? Load an example</p><div class="rc-b"><button type="button" class="btn" data-eg="nice">Thank you reply</button><button type="button" class="btn" data-eg="angry">Angry reply</button><button type="button" class="btn" data-eg="hin">Hindi reply</button><button type="button" class="btn" data-eg="hing">Hinglish reply</button></div></div>
       <p class="rc-note">It stays in this browser. Nothing gets sent or saved.</p>
     </div>
     <div class="rc-out" id="rcOut" aria-live="polite">
@@ -17,13 +22,17 @@
       <ul class="rc-list" id="rcList"></ul>
       <div class="rc-safe">
         <h2 id="rcSafeH">Post this instead</h2>
-        <div class="rc-b" role="group" aria-label="Kind of review"><button type="button" class="btn" data-mood="happy">Happy review</button><button type="button" class="btn" data-mood="sad">Complaint</button><button type="button" class="btn" data-mood="odd">Looks fake</button></div>
+        <div><p class="rc-l" id="rcLm">What did the reviewer write?</p><div class="rc-b" role="group" aria-labelledby="rcLm"><button type="button" class="btn" data-mood="happy">Something nice</button><button type="button" class="btn" data-mood="sad">A complaint</button><button type="button" class="btn" data-mood="odd">It looks fake</button></div></div>
+        <div><p class="rc-l" id="rcLl">Safe reply in</p><div class="rc-b" role="group" aria-labelledby="rcLl"><button type="button" class="btn" data-lang="en">English</button><button type="button" class="btn" data-lang="hi" lang="hi">हिन्दी</button><button type="button" class="btn" data-lang="hing">Hinglish</button></div></div>
         <p class="say" id="rcSay"></p>
-        <div id="rcConW"><label for="rcCon">Front desk number or email</label><input id="rcCon" type="text" autocomplete="off" placeholder="080 1234 5678"></div>
-        <div class="rc-b" role="group" aria-label="Language"><button type="button" class="btn" data-lang="en">English</button><button type="button" class="btn" data-lang="hi">हिन्दी</button><button type="button" class="btn" data-lang="hing">Hinglish</button></div>
+        <div id="rcConW"><label for="rcCon">Add your front desk number or email</label><input id="rcCon" type="text" autocomplete="off" placeholder="080 1234 5678"></div>
         <div><button type="button" class="btn go" id="rcCopy">Copy this reply</button></div>
       </div>
     </div>
+  </section>
+  <section class="rc-what" aria-label="What it checks and what it doesn't">
+    <div><h2>What it checks</h2><ul><li>Words that say the person visited you</li><li>Treatments and health problems</li><li>Reports, bills and insurance</li><li>Family members</li><li>Dates and days</li><li>Arguing, and lines that sound like an ad</li></ul></div>
+    <div><h2>What it doesn't do</h2><ul><li>Read other languages, like Marathi or Kannada</li><li>Catch every risky line, so read it once yourself</li><li>Remove a review from Google</li><li>Give legal advice. If a patient is threatening a case, call your lawyer first</li></ul></div>
   </section>
   <article class="prose rc-why">
     <h2>Why it's worth a check</h2>
@@ -40,7 +49,5 @@
     <p>For a restaurant, yes. For a clinic, it confirms the person came to a doctor. Write "thank you for writing this" instead. It sounds just as warm and gives nothing away.</p>
     <h3>What if the review is fake?</h3>
     <p>Don't write "you were never our patient". If you're wrong, you look careless. And if you write it under some reviews, people will assume everyone else was a patient. Report the review to Google and post a general reply. The steps are in my <a href="../blog/google-business-profile-guide.html#how-to-reply-to-google-reviews">Google Business Profile guide</a>.</p>
-    <h2>What it can't do</h2>
-    <p>It looks for risky words and phrases, so it can miss a sentence that gives someone away in an unusual way. It can't remove a review, and it isn't legal advice. If a patient is threatening a case, call your lawyer before you reply.</p>
   </article>
 </main>

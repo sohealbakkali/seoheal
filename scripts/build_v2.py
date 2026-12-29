@@ -382,16 +382,12 @@ def build_about(src, contact_src, pre):
     return h + "\n" + body2
 
 
-TOOL_FILES = ("reply.css", "reply-rules.js", "reply.js")
-
-
 def build_reply_tool(src, out):
-    """The Google review reply checker: /tools/review-reply-check. It runs in the browser and sends nothing."""
+    """The Google review reply checker: /tools/review-reply-check. It runs in the browser and sends nothing.
+    Its styles and scripts sit inside the page, so a visit in the middle of a deploy can't get half of it."""
     os.makedirs(f"{out}/tools", exist_ok=True)
-    ver = {}
-    for f in TOOL_FILES:
-        shutil.copy(f"{src}/tools/{f}", f"{out}/tools/{f}")
-        ver[f] = f + "?v=" + hashlib.sha256(open(f"{src}/tools/{f}", "rb").read()).hexdigest()[:10]
+    T = {f: open(f"{src}/tools/{f}", encoding="utf-8").read().strip() for f in ("reply.css", "reply-rules.js", "reply.js")}
+    assert "</" + "script" not in T["reply-rules.js"] + T["reply.js"]
     canon, img = BASE + "/tools/review-reply-check.html", BASE + "/assets/og/review-reply-check.jpg"
     title = seo("review-reply-check", "seo_title", "Google Review Reply Checker for Clinics (Free) · SEOheal")
     desc = seo("review-reply-check", "description", "Paste your clinic's reply to a Google review and see which words give the patient away.")
@@ -404,7 +400,7 @@ def build_reply_tool(src, out):
             {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Google review reply checker", "item": canon}]},
         PERSON] + xtra("review-reply-check")}
-    h = head("../", title, desc, canon, img, f'<link rel="stylesheet" href="../blog.css">\n<link rel="stylesheet" href="{ver["reply.css"]}">\n' + ld(graph))
+    h = head("../", title, desc, canon, img, f'<link rel="stylesheet" href="../blog.css">\n<style>\n{T["reply.css"]}\n</style>\n' + ld(graph))
     body = open(f"{src}/tools/review-reply-check.main.html", encoding="utf-8").read().strip()
     open(f"{out}/tools/review-reply-check.html", "w", encoding="utf-8").write(f'''{h}
 <body class="blog">
@@ -413,8 +409,12 @@ def build_reply_tool(src, out):
 {foot_html("../")}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../site.js" defer></script>
-<script src="{ver["reply-rules.js"]}" defer></script>
-<script src="{ver["reply.js"]}" defer></script>
+<script>
+{T["reply-rules.js"]}
+</script>
+<script>
+{T["reply.js"]}
+</script>
 </body>
 </html>
 ''')

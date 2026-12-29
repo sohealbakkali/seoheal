@@ -6,6 +6,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const EG={
  nice:"Dear Rahul ji, thank you for choosing City Clinic for your root canal. We are so happy the pain is gone! See you next Friday for the crown.",
  angry:"This is false. We checked your file and you were given the correct report on 12 March. You did not pay the full bill and your wife was rude to our staff.",
+ hin:"हमें चुनने के लिए धन्यवाद। आपकी सर्जरी अच्छी रही और आपकी माँ का भी हमने पूरा ध्यान रखा। जल्दी ठीक हो जाइए।",
  hing:"Aap jab aaye the tab aapki sugar bahut high thi. Aapka ilaj hamare yahan accha hua. Dhanyavaad!"
 };
 const SAY={
