@@ -7,7 +7,7 @@ keyword: build a portfolio website with AI
 secondary_keywords: ["portfolio website with Claude", "static site SEO", "build website without coding"]
 intent: Informational
 published: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 draft: false
 extra_schema: ""
 cluster: ai-workflow
@@ -43,7 +43,7 @@ I can't write code. I still wanted a portfolio that sounded like me, not a build
 
 If you want to build a portfolio website with AI as a non-coder, that's most of it: you plan, the AI types. Then you check its work the way you'd check a junior's, because my first version had gaps any crawl would flag. They're listed further down, with the fixes.
 
-This page describes the site as it's built today, before the domain goes live. Where something is set up but not running yet, I say so.
+This page describes the site as it runs today on seoheal.in. Where something isn't set up yet, I say so.
 
 ## What I used to build a portfolio website with AI
 
@@ -58,7 +58,7 @@ Plain HTML pages, built by small Python scripts from simple text files, hosted o
 | Domain | seoheal.in, bought on GoDaddy, DNS on Cloudflare |
 | Code home | GitHub, at github.com/sohealbakkali/seoheal |
 | Search | Site added to Google Search Console |
-| Editing | Planned: Pages CMS, free, where each save becomes a GitHub commit |
+| Editing | Pages CMS, free. Each save becomes a GitHub commit |
 | Proof | Google Search Console screenshots from client sites |
 | Blog | 24 deep pages, one keyword each |
 
@@ -99,7 +99,7 @@ If something in a file is broken, like bad JSON in a schema field, the build sto
 
 ## Editing without touching code
 
-I'm not going to open a code editor every time I fix a typo. So the plan is to edit through [Pages CMS](https://pagescms.org/), which is free and open source. It opens the markdown files in my GitHub repo as a simple form, and Pages CMS says "Every save becomes a commit." Cloudflare Pages can watch the repo, so each commit triggers a fresh build of the site.
+I'm not going to open a code editor every time I fix a typo. So I set up [Pages CMS](https://pagescms.org/), which is free and open source. It opens the markdown files in my GitHub repo as a simple form, and Pages CMS says "Every save becomes a commit." Cloudflare Pages watches the repo, so each commit triggers a fresh build of the site.
 
 That gives me a full history for free. Every change has a date and a note, and any bad edit can be rolled back.
 
@@ -129,7 +129,7 @@ The basics don't change between five pages and five hundred. Each page needs a c
 
 ### Titles, descriptions and headings
 
-Every page has its own title, its own meta description and one h1. The main pages follow one pattern: the page name, then " · SEOheal", like "Work · SEOheal". Blog titles lead with the page's main keyword, so each one says what it answers, and no blog page chases a topic a main page already owns.
+Every page has its own title, its own meta description and one h1. The inner pages say what's on them, then " · SEOheal", like "Healthcare SEO case studies with real results · SEOheal". Blog titles lead with the page's main keyword, so each one says what it answers, and no blog page chases a topic a main page already owns.
 
 ### Canonicals
 
@@ -143,7 +143,7 @@ Hosts make this come up more than people expect. Cloudflare Pages gives every de
 
 ### robots.txt and the sitemap
 
-The sitemap follows Google's [sitemap build guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap): full URLs only, and a lastmod date only when the page really changed, since Google uses lastmod only if it is "consistently and verifiably" accurate. Google ignores priority and changefreq, so I leave those out. The sitemap is listed in robots.txt and goes into Search Console once the domain is live.
+The sitemap follows Google's [sitemap build guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap): full URLs only, and a lastmod date only when the page really changed, since Google uses lastmod only if it is "consistently and verifiably" accurate. Google ignores priority and changefreq, so I leave those out. The sitemap is listed in robots.txt and submitted in Search Console.
 
 robots.txt manages crawling. Google's [robots.txt intro](https://developers.google.com/search/docs/crawling-indexing/robots/intro) says it is "not a mechanism for keeping a web page out of Google." For a portfolio, the file can stay short:
 
@@ -232,7 +232,7 @@ A few habits that save you later:
 
 A shop, bookings or logins need more than plain HTML on free hosting. Get a proper platform or a developer.
 
-If you'll never touch the files, a builder you can edit by clicking may suit you better. If your site will carry heavy traffic or video, check the free plan's credit limit before you rely on it.
+If you'll never touch the files, a builder you can edit by clicking may suit you better. If your site will carry heavy traffic or video, check the free plan's limits before you rely on it.
 
 And if you have nothing to show yet, fix that first. A fast site with no proof is still empty.
 

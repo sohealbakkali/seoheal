@@ -10,6 +10,7 @@ I'm not a coder. I came from sales. I planned the pages, wrote the posts and mad
 | --- | --- |
 | `content/posts/` | One file per blog post: title tag, meta description, primary and secondary keywords, intent, dates, short answer, sources and the article |
 | `content/main/` | SEO settings for Home, Work, How I work, About and the Blog home |
+| `content/certificates.yml` | The certificates shown on About |
 | `site-src/` | The design and page layouts (HTML, CSS, JS, images) |
 | `scripts/` | The build. `build_v2.py` makes the site, `seo_map.py` makes the SEO map |
 | `docs/seo-map.csv` | Every page with its keyword, intent, title, description, schema and internal links |
