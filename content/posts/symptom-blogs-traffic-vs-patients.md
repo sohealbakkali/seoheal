@@ -170,7 +170,7 @@ If a page pulls clicks from the home-care row and nobody acts, stop feeding it. 
 
 Yes, if you know what you're writing them for. They can bring visibility and get you cited in AI answers. If the topic is self-care, don't count on bookings from them.
 
-On a multi-speciality hospital's site, one fever guide written for worried patients got 5.98 lakh impressions. On a heart hospital's site, pages built around the heart questions people search moved average position from 20.2 to 8.5, most of it in the first three months (the first month was a partial one). Those are visibility results. I don't have proof they turned into patients, so I won't claim it.
+On a multi-speciality hospital's site, one fever guide written for worried patients got 5.98 lakh impressions. On a heart hospital's site, pages built around the heart questions people search moved average position from 12.9 in September 2025 to 8.5 in November 2026, most of it in the first three months. Those are visibility results. I don't have proof they turned into patients, so I won't claim it.
 
 If you write them, keep one strong page per symptom. Near-copies for "leg swelling", "swollen legs" and "swelling in legs" are exactly what Google's spam policies call scaled content abuse: mass pages for each query variation.
 

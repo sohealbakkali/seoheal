@@ -236,7 +236,7 @@ A page nobody searches for stays invisible, however good its trust signals are. 
 
 Doing this properly slows you down, and that's the point. If a client wants speed over accuracy on health content, say no to that content.
 
-On a heart hospital's site, pages built around the heart questions people actually search moved the average position from 20.2 to 8.5, with most of that change in the first three months (the first month was a partial one). I can't tell you how much of that came from trust signals alone, and nobody else can either. The details are on [my work page](../work.html).
+On a heart hospital's site, pages built around the heart questions people actually search moved the average position from 12.9 in September 2025 to 8.5 in November 2026, with most of that change in the first three months. I can't tell you how much of that came from trust signals alone, and nobody else can either. The details are on [my work page](../work.html).
 
 > **Soheal says:** "Experience is the only moat left."
 

@@ -271,7 +271,7 @@ Bing has its own business listings, Bing Places, now at bing.com/forbusiness wit
 
 ## What the client numbers showed
 
-Across five client sites from August 2025 to December 2026, Search Console showed 82,477 clicks and 94.5 lakh impressions. About 13,038 of those clicks came from Google's AI features, counted in Search Console's generative AI report between 18 May and mid-December 2026. On a heart hospital's site, average position moved from 20.2 to 8.5 with pages built around the questions patients search; most of that change came in the first three months, and the first month was a partial one. The full case studies are on [my work page](../work.html).
+Across five client sites from August 2025 to December 2026, Search Console showed 82,477 clicks and 94.5 lakh impressions. About 13,038 of those clicks came from Google's AI features, counted in Search Console's generative AI report between 18 May and mid-December 2026. On a heart hospital's site, average position moved from 12.9 in September 2025 to 8.5 in November 2026 with pages built around the questions patients search; most of that change came in the first three months. The full case studies are on [my work page](../work.html).
 
 None of those numbers are patients, which is why the plan above ends with measuring bookings.
 

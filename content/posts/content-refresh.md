@@ -118,7 +118,7 @@ On a health page, outdated can mean wrong, so the checks go further.
 - Services and facilities listed still exist.
 - Claims still follow the advertising rules that apply to the hospital or clinic.
 
-I review every page my team and intern write for medical accuracy and E-E-A-T before it goes live, and a refreshed page goes through the same review as a new one. The full checklist is in [how I review health pages for trust](eeat-for-healthcare-websites.html).
+I check the sources and trust signals (E-E-A-T) on every page my team and intern write before it goes live, and a refreshed page goes through the same review as a new one. The full checklist is in [how I review health pages for trust](eeat-for-healthcare-websites.html).
 
 ## Step 3: Update the page properly
 

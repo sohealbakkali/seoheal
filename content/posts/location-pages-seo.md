@@ -175,7 +175,7 @@ Only mark up what is visible on the page. A service area page with no branch sho
 
 People looking for a PG usually search the area near their office or college, often in a hurry. That makes area pages sound like the whole game for a PG site. Before you believe that, check where the clicks really come from.
 
-I worked on the SEO for a co-living PG in Koramangala, Bengaluru. Over 16 months in Search Console (12 Aug 2025 to 11 Dec 2026), the site got 38,223 clicks and about 10.3 lakh impressions. The last 6 months (12 Jun to 11 Dec 2026) brought 14,427 clicks and 5.05 lakh impressions, and the last 3 months (13 Sep to 11 Dec 2026) brought 5,782 clicks and 2.04 lakh impressions. Monthly impressions grew from 26,642 in Sep 2025, the first full month, to a peak of 1,08,285 in Jul 2026. Clicks peaked in May 2026 at 3,530 and were about 1,860 a month in Oct and Nov 2026.
+I worked on the SEO for a co-living PG in Koramangala, Bengaluru. Over 16 months in Search Console (12 Aug 2025 to 11 Dec 2026), the site got 38,223 clicks and about 10.3 lakh impressions.
 
 Now look at where those clicks landed. The home page got 26,007 of the 38,223, and about 84% of the clicks from the site's top 1,000 searches had the brand name in them. Most clicks came from people who already knew the PG by name.
 

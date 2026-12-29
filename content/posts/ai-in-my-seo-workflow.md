@@ -41,7 +41,7 @@ My AI tools for SEO workflow are a short list, and each one has one job.
 
 For this blog, the research went into a Gemini Notebook filled with 15 of Google's own pages. The code for this site came from Claude, written with me. 26 of my LinkedIn posts went out through a Make.com flow with Google Sheets and ChatGPT, and Business Profile posts go through an n8n automation I built.
 
-The rest stays with me. Site crawls of 250+ pages run on Semrush and Screaming Frog. Every page my team and intern write gets my review for medical accuracy and E-E-A-T before it goes live. And the month gets planned around calls and appointments, which no chatbot can see.
+The rest stays with me. Site crawls of 250+ pages run on Semrush and Screaming Frog. I check the sources and trust signals (E-E-A-T) on every page my team and intern write before it goes live. And the month gets planned around calls and appointments, which no chatbot can see.
 
 So AI didn't replace the job. It changed which parts of the job eat my time. I'm not a coder, I came from sales, and this setup is built for someone like me who needs things done.
 
@@ -208,7 +208,7 @@ If someone searched a question, answer it in the first lines. Then explain.
 
 These are my hard limits. Most of my work is on hospital, clinic and diagnostics websites, where a wrong line costs more than a slow week.
 
-- AI never has the final word on medical facts. It can help structure a health guide, and its drafts get the same review I give every page my team and intern write, for medical accuracy and E-E-A-T, before anything goes live. That review is covered in more depth in [how trust works on healthcare websites](eeat-for-healthcare-websites.html).
+- AI never has the final word on medical facts. It can help structure a health guide, and its drafts get the same check I give every page my team and intern write, for sources and trust signals (E-E-A-T), before anything goes live. That check is covered in more depth in [how trust works on healthcare websites](eeat-for-healthcare-websites.html).
 - No AI draft goes live the way it came out. That covers blogs, titles and meta descriptions.
 - No claim goes in without a source. If AI says it and I can't find where it came from, it goes.
 - No invented experience: no fake examples, fake quotes or fake numbers. AI can't add what it never lived.

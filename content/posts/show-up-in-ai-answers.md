@@ -310,7 +310,7 @@ If someone sells you a "secret AI Overviews hack", ask whether it's in Google's 
 
 Across 5 client sites I worked on, Search Console's generative AI report shows 13,038 clicks from Google's AI features (AI Overviews and AI Mode) between 18 May and mid-December 2026. The work behind them is on my [results page](../work.html): pages built around what people actually search, written for patients rather than for Google, with a clear answer near the top.
 
-I can't tell you one change caused those clicks. Search Console shows which pages got clicks, and it doesn't show why. Most of these sites are hospitals and clinics, and I review every page my team and intern write for medical accuracy and E-E-A-T before it goes live.
+I can't tell you one change caused those clicks. Search Console shows which pages got clicks, and it doesn't show why. Most of these sites are hospitals and clinics, and I check the sources and trust signals (E-E-A-T) on every page my team and intern write before it goes live.
 
 ## What nobody can promise you
 

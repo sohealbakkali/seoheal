@@ -101,7 +101,7 @@ Here is how Google's [Performance report help](https://support.google.com/webmas
 | CTR | Clicks divided by impressions |
 | Average position | The average position of your topmost result |
 
-Average position needs care. In the chart it's for the whole site; in the table it's for that one row. A heart hospital site I worked on moved from an average position of 20.2 to 8.5, page 2 to page 1 on average. Most of that change came in the first three months, and the first month was a partial month, so don't read it as a steady climb. It's also an average, so individual keywords can sit well above or below 8. Google's own advice is to "focus more on trends in impressions and clicks than on position alone."
+Average position needs care. In the chart it's for the whole site; in the table it's for that one row. A heart hospital site I worked on moved from an average position of 12.9 in September 2025 to 8.5 in November 2026, page 2 to page 1 on average. Most of that change came in the first three months, so don't read it as a steady climb. It's also an average, so individual keywords can sit well above or below 8. Google's own advice is to "focus more on trends in impressions and clicks than on position alone."
 
 ### Dimensions and search types
 
