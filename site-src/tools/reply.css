@@ -36,7 +36,7 @@
 .rc-list p{margin:3px 0 0;color:var(--mut);font-size:15px;line-height:1.5}
 .rc-safe{border:1px solid var(--ink);border-radius:12px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .rc-safe h2{margin:0;font-size:22px;font-weight:600;letter-spacing:-.03em}
-.rc-safe .say{margin:0;font-size:18px;line-height:1.6;overflow-wrap:anywhere}
+.rc-say{margin:0;font-size:18px;line-height:1.6;overflow-wrap:anywhere}
 .rc-note{margin:0;font-size:14px;line-height:1.55;color:var(--mut)}
 .rc-why{margin-top:clamp(56px,9vh,96px)}
 .rc-num{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:0 0 1.4em}
