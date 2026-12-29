@@ -382,6 +382,49 @@ def build_about(src, contact_src, pre):
     return h + "\n" + body2
 
 
+TOOL_FILES = ("reply.css", "reply-rules.js", "reply.js")
+
+
+def build_reply_tool(src, out):
+    """The Google review reply checker: /tools/review-reply-check. It runs in the browser and sends nothing."""
+    os.makedirs(f"{out}/tools", exist_ok=True)
+    ver = {}
+    for f in TOOL_FILES:
+        shutil.copy(f"{src}/tools/{f}", f"{out}/tools/{f}")
+        ver[f] = f + "?v=" + hashlib.sha256(open(f"{src}/tools/{f}", "rb").read()).hexdigest()[:10]
+    canon, img = BASE + "/tools/review-reply-check.html", BASE + "/assets/og/review-reply-check.jpg"
+    title = seo("review-reply-check", "seo_title", "Google Review Reply Checker for Clinics (Free) · SEOheal")
+    desc = seo("review-reply-check", "description", "Paste your clinic's reply to a Google review and see which words give the patient away.")
+    graph = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebApplication", "@id": canon + "#app", "name": "Google review reply checker for clinics", "description": desc, "url": canon,
+         "applicationCategory": "BusinessApplication", "operatingSystem": "Any, runs in the browser", "browserRequirements": "Needs JavaScript",
+         "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "inLanguage": ["en-IN", "hi"], "image": img,
+         "datePublished": TOOL_DATE, "author": {"@id": PERSON["@id"]}, "publisher": {"@id": PERSON["@id"]}, "isPartOf": {"@id": BASE + "/#site"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Google review reply checker", "item": canon}]},
+        PERSON] + xtra("review-reply-check")}
+    h = head("../", title, desc, canon, img, f'<link rel="stylesheet" href="../blog.css">\n<link rel="stylesheet" href="{ver["reply.css"]}">\n' + ld(graph))
+    body = open(f"{src}/tools/review-reply-check.main.html", encoding="utf-8").read().strip()
+    open(f"{out}/tools/review-reply-check.html", "w", encoding="utf-8").write(f'''{h}
+<body class="blog">
+{b.nav_html("../", "")}
+{body}
+{foot_html("../")}
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../site.js" defer></script>
+<script src="{ver["reply-rules.js"]}" defer></script>
+<script src="{ver["reply.js"]}" defer></script>
+</body>
+</html>
+''')
+    b.share_image(f"{out}/assets/og/review-reply-check.jpg", "Does your reply give the patient away?", "Free tool")
+    return canon
+
+
+TOOL_DATE = "2026-12-30"
+
+
 LINK_RE = re.compile(r'<a ([^>]*?)href="((?:\.\./)?(?:blog/)?)([a-z0-9-]+)\.html(#[^"]*)?"([^>]*)>(.*?)</a>', re.S)
 
 
@@ -562,8 +605,9 @@ def main():
         b.share_image(f"{out}/assets/og/{slug}.jpg", p["title"], CL[p["cluster"]][1])
     open(f"{out}/blog/index.html", "w").write(b.blog_index(pages))
     b.share_image(f"{out}/assets/og/blog.jpg", "How I do SEO, step by step.", "Blog")
+    tool_url = build_reply_tool(src, out)
     newest = max([DATE] + [pages[s]["updated"] for s in SLUGS])
-    urls = [(BASE + "/", DATE), (BASE + "/work.html", DATE), (BASE + "/how-i-work.html", DATE), (BASE + "/about.html", DATE), (BASE + "/blog/", newest)] + [(f"{BASE}/blog/{s}.html", pages[s]["updated"]) for s in SLUGS]
+    urls = [(BASE + "/", DATE), (BASE + "/work.html", DATE), (BASE + "/how-i-work.html", DATE), (BASE + "/about.html", DATE), (BASE + "/blog/", newest), (tool_url, TOOL_DATE)] + [(f"{BASE}/blog/{s}.html", pages[s]["updated"]) for s in SLUGS]
     open(f"{out}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                           "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n")
     open(f"{out}/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")

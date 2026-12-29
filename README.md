@@ -12,6 +12,7 @@ I'm not a coder. I came from sales. I planned the pages, wrote the posts and mad
 | `content/main/` | SEO settings for Home, Work, How I work, About and the Blog home |
 | `content/certificates.yml` | The certificates shown on About |
 | `site-src/` | The design and page layouts (HTML, CSS, JS, images) |
+| `site-src/tools/` | The free Google review reply checker: its page text, word rules and script |
 | `scripts/` | The build. `build_v2.py` makes the site, `seo_map.py` makes the SEO map |
 | `docs/seo-map.csv` | Every page with its keyword, intent, title, description, schema and internal links |
 | `fonts/` | Inter, used to draw the share images (SIL Open Font License) |

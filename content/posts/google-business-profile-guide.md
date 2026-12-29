@@ -7,7 +7,7 @@ keyword: Google Business Profile optimization
 secondary_keywords: ["GBP optimization checklist", "Google Business Profile not showing on Maps", "reply to Google reviews", "clinic Google listing"]
 intent: Informational
 published: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-30
 draft: false
 extra_schema: ""
 cluster: local
@@ -223,7 +223,7 @@ So a healthcare reply stays general:
 
 > Hi [first name], thank you for the kind words about our front desk team. We will pass this on to them. [Name]
 
-No "your surgery", no "your report", no "as per your file". Nothing that confirms the person was ever there. If the hospital has a legal or privacy team, show them the templates first. How trust shows up across a whole healthcare website is in [my E-E-A-T guide](eeat-for-healthcare-websites.html).
+No "your surgery", no "your report", no "as per your file". Nothing that confirms the person was ever there. I made a [free reply checker](../tools/review-reply-check.html) for this: paste your reply and it marks the words that give the patient away. If the hospital has a legal or privacy team, show them the templates first. How trust shows up across a whole healthcare website is in [my E-E-A-T guide](eeat-for-healthcare-websites.html).
 
 ## What to track: calls and directions
 

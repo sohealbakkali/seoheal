@@ -14,7 +14,7 @@ def fm(path):
     return yaml.safe_load(raw.split("---", 2)[1]) or {}
 
 rows = []
-main_files = {"home": "index.html", "work": "work.html", "how-i-work": "how-i-work.html", "about": "about.html", "blog": "blog/index.html"}
+main_files = {"home": "index.html", "work": "work.html", "how-i-work": "how-i-work.html", "about": "about.html", "blog": "blog/index.html", "review-reply-check": "tools/review-reply-check.html"}
 for name, html in main_files.items():
     p = os.path.join(content, "main", name + ".md")
     if os.path.exists(p):
